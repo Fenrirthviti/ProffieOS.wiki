@@ -1,6 +1,11 @@
+This guide will cover the basics on how to create a sound font. It will focus on being compatible with ProffieOS.
+
+Creating a 
+
+
 A sound font is mostly made up of many sound files in a single directory. Let's take a look at the following example and break down the important aspects.
 
-![font1/clash/001.wav](https://pub.rachni.com/img/2019-12-31_18-55-12.png "font1/clash/001.wav")
+![font1/clash001.wav](https://pub.rachni.com/img/2019-12-31_18-55-12.png "font1/clash001.wav")
 
 This file name is made up of four main parts:
 
@@ -50,6 +55,81 @@ The following assumes you have a two button saber (PWR and AUX), and are using t
 * `armhum` - when the td is armed (looped)
 * `endarm` - when the td is disarmed
 * `boom` - when the td blows up
+
+EFFECT(preon);
+EFFECT(pstoff);
+
+// Monophonic fonts
+EFFECT(boot);     // also polyphonic
+EFFECT(bladein);  // also polyphonic
+EFFECT(bladeout);  // also polyphonic
+EFFECT2(hum, hum);
+EFFECT2(humm, humm);
+EFFECT(swing);
+EFFECT(poweron);
+EFFECT2(poweroff, pstoff);
+EFFECT2(pwroff, pstoff);
+EFFECT(clash);
+EFFECT(force);    // also polyphonic
+EFFECT(stab);     // also polyphonic
+EFFECT(blaster);
+EFFECT2(lockup, lockup);
+EFFECT(poweronf); // force poweron
+EFFECT(font);     // also polyphonic
+EFFECT(bgnlock);  // monophonic and polyphonic begin lock
+EFFECT(endlock);  // Plecter endlock support, used for polyphonic name too
+
+// Polyphonic fonts
+EFFECT(blst);
+EFFECT(clsh);
+EFFECT2(in, pstoff);
+EFFECT(out);
+EFFECT2(lock, lock);
+EFFECT(swng);
+EFFECT(slsh);
+
+// Looped swing fonts. (SmoothSwing V1/V2)
+EFFECT2(swingl, swingl);  // Looped swing, LOW
+EFFECT2(swingh, swingh);  // Looped swing, HIGH
+EFFECT2(lswing, lswing);  // Looped swing, LOW (plecter naming)
+EFFECT2(hswing, hswing);  // Looped swing, HIGH (plecter naming)
+
+// Drag effect, replaces "lock/lockup" in drag mode if present.
+EFFECT(bgndrag);
+EFFECT2(drag, drag);
+EFFECT(enddrag);
+
+// Detonator effects
+EFFECT(bgnarm);
+EFFECT2(armhum, armhum);
+EFFECT(endarm);
+EFFECT(boom);
+
+// Color change
+EFFECT(color);
+EFFECT(ccbegin);
+EFFECT(ccend);
+EFFECT(ccchange);
+
+// Blaster effects
+// hum, boot and font are reused from sabers and already defined.
+EFFECT(bgnauto); // Doesn't exist in fonts, but I expect there may be use for autofire transitions
+EFFECT2(auto,auto);
+EFFECT(endauto); // Doesn't exist in fonts, but I expect there may be use for autofire transitions
+
+EFFECT(blast); // Not to be confused with "blst" and "blaster" as blocking sounds in sabers
+EFFECT(clipin);
+EFFECT(clipout);
+EFFECT(empty);
+EFFECT(full);
+EFFECT(jam);
+EFFECT(mode);
+EFFECT(plioff);
+EFFECT(plion);
+EFFECT(range);
+EFFECT(reload);
+EFFECT(stun);
+EFFECT(unjam);
 
 ## SmoothSwing Configuration
 When one or more set of `swingl`/`swingh` files are present, ProffieOS will activate the SmoothSwing algorithms. To decide if it should use V1 or V2, it will read a file called "smoothsw.ini". More information on how to configure this file can be found on its [wiki page](smoothsw.ini)
